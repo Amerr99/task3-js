@@ -29,7 +29,12 @@
 
             let li = document.createElement("li")
             li.textContent = newTask.value;
-
+li.style.backgroundColor = "yellow";
+li.style.padding = "5px";
+li.style.margin = "5px";
+li.style.display = "flex";
+li.style.justifyContent = "space-between";
+li.style.alignItems = "center";
 
             let deleteBtn = document.createElement("button");
             deleteBtn.textContent = "Delete"
@@ -37,8 +42,16 @@
                 li.remove();
             })
 
+          
+
             li.appendChild(deleteBtn);
             taskList.appendChild(li)
+
+
+              li.addEventListener("click" , (e)=> {
+
+    li.style.color = "red";
+            })
             newTask.value = "";
 
         })
