@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <label for="task">Add Task <input type="text" id="task"> </label>
+        <button id="add">Add</button>
+    </div>
+    <div>
+        <ul id="taskList">
+
+        </ul>
+    </div>
+
+    <script>
+
+        let newTask = document.getElementById("task");
+        let taskList = document.getElementById("taskList")
+        let addBtn = document.getElementById("add");
+
+        addBtn.addEventListener("click", function (e) {
+            if (newTask.value.trim() === "") return;
+
+            let li = document.createElement("li")
+            li.textContent = newTask.value;
+
+
+            let deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Delete"
+            deleteBtn.addEventListener("click", function (e) {
+                li.remove();
+            })
+
+            li.appendChild(deleteBtn);
+            taskList.appendChild(li)
+            newTask.value = "";
+
+        })
+
+    </script>
+</body>
+
+</html>
